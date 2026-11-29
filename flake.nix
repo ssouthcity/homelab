@@ -22,14 +22,14 @@
         {
           topf = pkgs.buildGoModule {
             pname = "topf";
-            version = "0.5.0";
+            version = "0.6.2";
             src = pkgs.fetchFromGitHub {
               owner = "postfinance";
               repo = "topf";
-              rev = "v0.5.0";
-              sha256 = "sha256-W1IES57n8NTcnt9D5iTkrAxnZf4oaz4vm6UBTM96nrc=";
+              rev = "v0.6.2";
+              sha256 = "sha256-frUyZtpA0iyFwHxlN5SqZ0WFfU4sMalmdkHtulg+B3I=";
             };
-            vendorHash = "sha256-YGDMWx8jLwLcdjIIh82wL2k1yhWo1+GEW0aq47PZbDI=";
+            vendorHash = "sha256-VLZLPM1/a1Lf5ggk4pwB/AL+Drrdfmm3f9DYjvpBKcA=";
             nativeCheckInputs = [
               pkgs.age
               pkgs.sops
