@@ -8,6 +8,8 @@ factory: factory.talos.dev
 platform: nocloud
 secureboot: true
 
+secretsProvider: ./scripts/secret-provider.sh
+
 nodes:
   - host: homelab-prod-1
     ip: 10.0.30.32
