@@ -12,6 +12,9 @@ spec:
     - component: cilium
       namespace: cilium
       podSecurity: privileged
+    - component: gateway-api
+      namespace: gateway-api
+      podSecurity: baseline
   resourcesTemplate: |
     apiVersion: v1
     kind: Namespace
