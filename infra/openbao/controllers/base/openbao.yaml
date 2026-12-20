@@ -1,0 +1,64 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: openbao
+  namespace: openbao
+spec:
+  interval: 1h
+  serviceAccountName: flux
+  url: oci://ghcr.io/openbao/charts/openbao
+  ref:
+    tag: 0.30.9
+    digest: sha256:f8a78f055decfc97b53b7a1fa791ba7126b32024bc6b6ad252f5cb0ac72ba63e
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: extract
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github.com/openbao/openbao-helm/.github/workflows/release-chart.yml@refs/heads/main$
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openbao
+  namespace: openbao
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: openbao
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  values:
+    server:
+      standalone:
+        enabled: true
+        config: |
+          ui = true
+
+          listener "tcp" {
+            tls_disable = 1
+            address = "[::]:8200"
+            cluster_address = "[::]:8201"
+          }
+
+          storage "pebbledb" {
+            path = "/openbao/data"
+          }
+
+        service:
+          enabled: true
+
+        dataStorage:
+          enabled: true
+          size: 10Gi
+          storageClass: null
+          accessMode: ReadWriteOnce
+
+      ui:
+        enabled: true
+        serviceType: LoadBalancer

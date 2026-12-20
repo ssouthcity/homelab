@@ -18,6 +18,9 @@ spec:
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
+    - component: openbao
+      namespace: openbao
+      podSecurity: baseline
   resourcesTemplate: |
     apiVersion: v1
     kind: Namespace
