@@ -45,7 +45,6 @@
         in
         {
             default = pkgs.mkShell {
-              SOPS_AGE_KEY_CMD="pass-cli item view --vault-name 'Homelab' --item-title 'SOPS' --field 'Private key'";
               packages = [
                 pkgs.age
                 pkgs.cosign
@@ -57,7 +56,6 @@
                 pkgs.kubectl
                 pkgs.kubernetes-helm
                 pkgs.oras
-                pkgs.sops
                 pkgs.talosctl
 
                 self.packages.${system}.topf
