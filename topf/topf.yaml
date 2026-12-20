@@ -5,7 +5,7 @@ kubernetesVersion: 1.37.2
 talosVersion: v1.14.7
 schematicId: "@schematic.yaml"
 factory: factory.talos.dev
-platform: nocloud
+platform: metal
 secureboot: true
 
 secretsProvider: ./scripts/secret-provider.sh
