@@ -18,9 +18,9 @@ spec:
     metadata:
       name: << inputs.namespace >>
       labels:
-        pod-security.kubernetes.io/enforce=<< inputs.podSecurity >>
-        pod-security.kubernetes.io/audit=<< inputs.podSecurity >>
-        pod-security.kubernetes.io/warn=<< inputs.podSecurity >>
+        pod-security.kubernetes.io/enforce: << inputs.podSecurity >>
+        pod-security.kubernetes.io/audit: << inputs.podSecurity >>
+        pod-security.kubernetes.io/warn: << inputs.podSecurity >>
     ---
     apiVersion: v1
     kind: ServiceAccount
