@@ -1,0 +1,73 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: infra
+  namespace: flux-system
+  annotations:
+    fluxcd.controlplane.io/reconcileTimeout: "15m"
+spec:
+  serviceAccountName: flux-operator
+  wait: true
+  inputs:
+    - component: cilium
+      namespace: cilium
+  resourcesTemplate: |
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: << inputs.namespace >>
+    ---
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: flux
+      namespace: << inputs.namespace >>
+    ---
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: flux-infra-<< inputs.namespace >>
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cluster-admin
+    subjects:
+      - kind: ServiceAccount
+        name: flux
+        namespace: << inputs.namespace >>
+    ---
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: << inputs.component >>-controllers
+      namespace: flux-system
+    spec:
+      serviceAccountName: flux-operator
+      interval: 1h
+      retryInterval: 2m
+      timeout: 10m
+      sourceRef:
+        kind: ExternalArtifact
+        name: << inputs.component >>-controllers
+      path: ./${ENVIRONMENT}
+      prune: true
+      wait: true
+    ---
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: << inputs.component >>-configs
+      namespace: flux-system
+    spec:
+      dependsOn:
+        - name: << inputs.component >>-controllers
+      serviceAccountName: flux-operator
+      interval: 1h
+      retryInterval: 2m
+      timeout: 5m
+      sourceRef:
+        kind: ExternalArtifact
+        name: << inputs.component >>-configs
+      path: ./${ENVIRONMENT}
+      prune: true
+      wait: true

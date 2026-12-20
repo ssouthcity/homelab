@@ -1,0 +1,59 @@
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: infra-controllers
+  namespace: flux-system
+spec:
+  sources:
+    - alias: mono
+      kind: OCIRepository
+      name: flux-system
+  pathPattern: "@mono/infra/{component}/controllers"
+  artifacts:
+    - name: "{component}-controllers"
+      originRevision: "@mono"
+      copy:
+        - from: "@mono/infra/{component}/controllers/base/**"
+          to: "@artifact/base/"
+        - from: "@mono/infra/{component}/controllers/${ENVIRONMENT}/**"
+          to: "@artifact/${ENVIRONMENT}/"
+---
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: infra-configs
+  namespace: flux-system
+spec:
+  sources:
+    - alias: mono
+      kind: OCIRepository
+      name: flux-system
+  pathPattern: "@mono/infra/{component}/configs"
+  artifacts:
+    - name: "{component}-configs"
+      originRevision: "@mono"
+      copy:
+        - from: "@mono/infra/{component}/configs/base/**"
+          to: "@artifact/base/"
+        - from: "@mono/infra/{component}/configs/${ENVIRONMENT}/**"
+          to: "@artifact/${ENVIRONMENT}/"
+---
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  sources:
+    - alias: mono
+      kind: OCIRepository
+      name: flux-system
+  pathPattern: "@mono/apps/{component}"
+  artifacts:
+    - name: "{component}"
+      originRevision: "@mono"
+      copy:
+        - from: "@mono/apps/{component}/base/**"
+          to: "@artifact/base/"
+        - from: "@mono/apps/{component}/${ENVIRONMENT}/**"
+          to: "@artifact/${ENVIRONMENT}/"
