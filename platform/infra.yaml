@@ -14,7 +14,7 @@ spec:
       podSecurity: privileged
     - component: csi-driver-nfs
       namespace: csi-driver-nfs
-      podSecurity: baseline
+      podSecurity: privileged
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
