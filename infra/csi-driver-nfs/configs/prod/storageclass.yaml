@@ -1,0 +1,7 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: unifi-nas-nfs
+parameters:
+  server: nas-1.southcity.dev
+  share: /var/nfs/shared/homelab_prod

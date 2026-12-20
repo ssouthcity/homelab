@@ -12,6 +12,9 @@ spec:
     - component: cilium
       namespace: cilium
       podSecurity: privileged
+    - component: csi-driver-nfs
+      namespace: csi-driver-nfs
+      podSecurity: baseline
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
