@@ -1,73 +1,67 @@
 {
-  description = "Development flake for homelab project";
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    git-hooks.url = "github:cachix/git-hooks.nix";
   };
 
-  outputs = { self, nixpkgs, git-hooks, ... }:
-    let 
-      eachSystem = nixpkgs.lib.genAttrs ["x86_64-linux"];
+  outputs = { self, nixpkgs }: 
+    let
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+
+      eachSystem = nixpkgs.lib.genAttrs systems;
     in 
     {
-      formatter = eachSystem (system:
-        let
+      packages = eachSystem (system:
+        let 
           pkgs = nixpkgs.legacyPackages.${system};
-          config = self.checks.${system}.pre-commit.config;
-          inherit (config) package configFile;
-          script = ''
-            ${pkgs.lib.getExe package} run --all-files --config ${configFile}
-          '';
         in
-        pkgs.writeShellScriptBin "pre-commit-run" script
-      );
-
-      checks = eachSystem (system: {
-        pre-commit = git-hooks.lib.${system}.run {
-          src = ./.; 
-          hooks = {
-            yamlfmt = {
-              enable = true;
-              settings.lint-only = false;
+        {
+          topf = pkgs.buildGoModule {
+            pname = "topf";
+            version = "0.6.2";
+            src = pkgs.fetchFromGitHub {
+              owner = "postfinance";
+              repo = "topf";
+              rev = "v0.6.2";
+              sha256 = "sha256-frUyZtpA0iyFwHxlN5SqZ0WFfU4sMalmdkHtulg+B3I=";
             };
-
-            sops = {
-              enable = true;
-              name = "Ensure SOPS";
-              files = "\\.enc\\.(yml|yaml)$";
-              entry = "scripts/sops.sh";
-              language = "script";
-            };
-          };
-        };
-      });
-
-      devShell = eachSystem (system:
-          let 
-            pkgs = import nixpkgs {
-              inherit system;
-              config.allowUnfree = true;
-            };
-            inherit (self.checks.${system}.pre-commit) shellHook enabledPackages;
-          in 
-          pkgs.mkShell {
-            inherit shellHook;
-            buildInputs = enabledPackages;
-            packages = [ 
+            vendorHash = "sha256-VLZLPM1/a1Lf5ggk4pwB/AL+Drrdfmm3f9DYjvpBKcA=";
+            nativeCheckInputs = [
               pkgs.age
-              pkgs.fluxcd
-              pkgs.fluxcd-operator
-              pkgs.fluxcd-operator-mcp
-              pkgs.k9s
-              pkgs.kind
-              pkgs.kubectl
-              pkgs.kubernetes-helm
-              pkgs.oras
               pkgs.sops
-              pkgs.talosctl
+              pkgs.vals
             ];
-          }
+          };
+        }
       );
-    };
+
+      devShells = eachSystem (system:
+        let 
+            pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+            default = pkgs.mkShell {
+              packages = [
+                pkgs.age
+                pkgs.cosign
+                pkgs.fluxcd
+                pkgs.fluxcd-operator
+                pkgs.fluxcd-operator-mcp
+                pkgs.k9s
+                pkgs.kind
+                pkgs.kubectl
+                pkgs.kubernetes-helm
+                pkgs.oras
+                pkgs.talosctl
+
+                self.packages.${system}.topf
+              ];
+          };
+        }
+      );
+  };
 }
