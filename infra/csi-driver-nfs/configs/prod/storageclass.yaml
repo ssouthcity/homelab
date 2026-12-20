@@ -5,4 +5,4 @@ metadata:
   namespace: csi-driver-nfs
 parameters:
   server: nas-1.southcity.dev
-  share: /var/nfs/shared/homelab_prod
+  share: /homelab_prod
