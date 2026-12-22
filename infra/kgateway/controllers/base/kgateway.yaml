@@ -7,8 +7,8 @@ spec:
   interval: 1h
   url: oci://cr.kgateway.dev/kgateway-dev/charts/kgateway
   ref:
-    tag: v2.3.5
-    digest: sha256:76bfc6acbcd2d875bfadefe260ab5de8007aa2c3a457b92873b881ce1d196031
+    tag: v2.5.3
+    digest: sha256:f12d75859c0553158428ac4d8b3cae3164dceb7e3a34c4e61dbcfa9546e19a74
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
