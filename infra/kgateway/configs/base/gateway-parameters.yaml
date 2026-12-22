@@ -1,0 +1,18 @@
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: GatewayParameters
+metadata:
+  name: internal
+  namespace: kgateway
+spec:
+  kube:
+    podTemplate:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+    envoyContainer:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10101
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
