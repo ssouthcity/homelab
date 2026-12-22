@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+patches:
+  - target:
+      kind: HelmRelease
+      name: homepage
+    patch: |
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: homepage
+      spec:
+        values:
+          rootURL: homepage.southcity.dev
+          httpRoute:
+            hostnames:
+              - homepage.southcity.dev
