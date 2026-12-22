@@ -1,0 +1,29 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: kgateway
+  namespace: kgateway
+spec:
+  interval: 1h
+  url: oci://cr.kgateway.dev/kgateway-dev/charts/kgateway
+  ref:
+    tag: v2.3.5
+    digest: sha256:76bfc6acbcd2d875bfadefe260ab5de8007aa2c3a457b92873b881ce1d196031
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kgateway
+  namespace: kgateway
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: kgateway
+  driftDetection:
+    mode: enabled
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  values: {}

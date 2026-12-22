@@ -21,6 +21,9 @@ spec:
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
+    - component: kgateway
+      namespace: kgateway
+      podSecurity: restricted
     - component: openbao
       namespace: openbao
       podSecurity: baseline
