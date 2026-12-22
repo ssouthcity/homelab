@@ -6,4 +6,4 @@ metadata:
 spec:
   blocks:
     - start: 10.0.30.224
-      stop: 10.0.30.256
+      stop: 10.0.30.255
