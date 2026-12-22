@@ -18,6 +18,9 @@ spec:
     - component: csi-driver-nfs
       namespace: csi-driver-nfs
       podSecurity: privileged
+    - component: external-dns
+      namespace: external-dns
+      podSecurity: restricted
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
