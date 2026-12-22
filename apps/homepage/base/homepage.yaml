@@ -2,6 +2,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: homepage
+  namespace: homepage
 spec:
   interval: 1h
   serviceAccountName: flux
@@ -22,6 +23,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: homepage
+  namespace: homepage
 spec:
   interval: 1h
   chartRef:
