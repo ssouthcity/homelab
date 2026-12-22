@@ -44,7 +44,7 @@ spec:
     kind: Secret
     metadata:
       name: ghcr-auth
-      namespace: << inputs.tenant >>
+      namespace: << inputs.namespace >>
       annotations:
         fluxcd.controlplane.io/copyFrom: "flux-system/ghcr-auth"
     type: kubernetes.io/dockerconfigjson
