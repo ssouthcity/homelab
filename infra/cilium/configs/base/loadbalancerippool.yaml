@@ -1,0 +1,9 @@
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: lan
+  namespace: cilium
+spec:
+  blocks:
+    - start: 10.0.30.224
+      stop: 10.0.30.256
