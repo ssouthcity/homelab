@@ -6,10 +6,10 @@ metadata:
 spec:
   interval: 1h
   serviceAccountName: flux
-  url: oci://ghcr.io/ssouthcity/mirror/charts/external-dns
+  url: oci://registry.k8s.io/external-dns/charts/external-dns
   ref:
-    tag: 1.21.1
-    digest: sha256:705f1ed32d680d0887d14f8310c07ee190ec164a22cd82cbc75016619794c78e
+    tag: 1.24.0
+    digest: sha256:1273036048cd516dfd077a27b653c15c28aba69b676ec3b081e00be90abec8a5
   layerSelector:
     mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
     operation: extract
