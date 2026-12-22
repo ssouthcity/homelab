@@ -9,6 +9,9 @@ spec:
   serviceAccountName: flux-operator
   wait: true
   inputs:
+    - component: cert-manager
+      namespace: cert-manager
+      podSecurity: restricted
     - component: cilium
       namespace: cilium
       podSecurity: privileged
