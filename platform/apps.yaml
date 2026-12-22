@@ -23,10 +23,21 @@ spec:
         pod-security.kubernetes.io/warn: << inputs.podSecurity >>
     ---
     apiVersion: v1
+    kind: Secret
+    metadata:
+      name: ghcr-auth
+      namespace: << inputs.tenant >>
+      annotations:
+        fluxcd.controlplane.io/copyFrom: "flux-system/ghcr-auth"
+    type: kubernetes.io/dockerconfigjson
+    ---
+    apiVersion: v1
     kind: ServiceAccount
     metadata:
       name: flux
       namespace: << inputs.namespace >>
+    imagePullSecrets:
+      - name: ghcr-auth
     ---
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
