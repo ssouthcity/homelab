@@ -30,6 +30,9 @@ spec:
     - component: openbao
       namespace: openbao
       podSecurity: baseline
+    - component: seaweedfs
+      namespace: seaweedfs
+      podSecurity: restricted
   resourcesTemplate: |
     apiVersion: v1
     kind: Namespace

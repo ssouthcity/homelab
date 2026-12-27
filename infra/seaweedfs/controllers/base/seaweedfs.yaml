@@ -1,0 +1,30 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: seaweedfs
+  namespace: seaweedfs
+spec:
+  interval: 1h
+  serviceAccountName: flux
+  url: oci://ghcr.io/seaweedfs/charts/seaweedfs-operator
+  ref:
+    tag: 0.2.4
+    digest: sha256:a2aa1f40a8c2e79bd321395a3853abf7447b5f4cba10ac6ea71672e4346d82d4
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: extract
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: seaweedfs
+  namespace: seaweedfs
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: seaweedfs
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
