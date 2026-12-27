@@ -14,10 +14,23 @@ spec:
       resources:
         requests:
           storage: 1Gi
+    podSecurityContext: &pod
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext: &ctr
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: ["ALL"]
   volume:
     replicas: 1
     requests:
       storage: 32Gi
+    podSecurityContext: *pod
+    containerSecurityContext: *ctr
   filer:
     replicas: 1
     persistence:
@@ -25,9 +38,13 @@ spec:
       resources:
         requests:
           storage: 5Gi
+    podSecurityContext: *pod
+    containerSecurityContext: *ctr
     config: |
       [leveldb2]
       enabled = true
       dir = "/data/filerldb2"
   s3:
     replicas: 1
+    podSecurityContext: *pod
+    containerSecurityContext: *ctr
