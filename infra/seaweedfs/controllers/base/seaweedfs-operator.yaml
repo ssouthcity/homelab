@@ -28,3 +28,6 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
+  values:
+    rbac:
+      clusterWide: true

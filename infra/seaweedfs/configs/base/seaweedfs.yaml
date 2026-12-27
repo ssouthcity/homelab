@@ -6,8 +6,6 @@ metadata:
 spec:
   image: chrislusf/seaweedfs:4.59
   volumeServerDiskCount: 1
-  rbac:
-    clusterWide: true
   master:
     replicas: 1
     volumeSizeLimitMB: 1024
