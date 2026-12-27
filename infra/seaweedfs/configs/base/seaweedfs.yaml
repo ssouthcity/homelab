@@ -31,6 +31,3 @@ spec:
       dir = "/data/filerldb2"
   s3:
     replicas: 1
-    configSecret:
-      name: s3-config
-      key: seaweedfs_s3_config.json

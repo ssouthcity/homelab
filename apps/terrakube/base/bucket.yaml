@@ -1,0 +1,64 @@
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+  name: terrakube
+  namespace: terrakube
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+  name: terrakube
+  namespace: terrakube
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  statements:
+    - effect: Allow
+      actions:
+        - "s3:*"
+      resources:
+        - "terrakube/*"
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+  name: terrakube
+  namespace: terrakube
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  policyRef:
+    name: terrakube
+  subjects:
+    - kind: S3Identity
+      name: terrakube
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+  name: terrakube
+  namespace: terrakube
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+  name: terrakube
+  namespace: terrakube
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  identityRef:
+    name: terrakube
+  secretRef:
+    name: terrakube-s3-creds

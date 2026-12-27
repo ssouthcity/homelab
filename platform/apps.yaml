@@ -12,6 +12,9 @@ spec:
     - component: homepage
       namespace: homepage
       podSecurity: restricted
+    - component: terrakube
+      namespace: terrakube
+      podSecurity: restricted
   resourcesTemplate: |
     apiVersion: v1
     kind: Namespace
