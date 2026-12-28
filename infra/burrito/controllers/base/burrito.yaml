@@ -60,7 +60,7 @@ spec:
             gethomepage.dev/name: Burrito
             gethomepage.dev/description: Terraform Automation Platform
             gethomepage.dev/group: Infrastructure
-            gethomepage.dev/icon: terraform.png
+            gethomepage.dev/icon: opentofu.png
             gethomepage.dev/pod-selector: ""
         parentRefs:
           - name: internal
