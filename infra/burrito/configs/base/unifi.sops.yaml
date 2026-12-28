@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Secret
 metadata:
     name: unifi-tfvars
-    namespace: burrito
+    namespace: burrito-system
 type: Opaque
 stringData:
     AWS_ACCESS_KEY_ID: ENC[AES256_GCM,data:GzR2fVJUFAj5JXONe5hf4iZSegQ2QQ3rTnINyBu7Eas=,iv:SV1HubO7GiVWOLExvZEKzklU/6dtteT7PqxoWCl6rv8=,tag:UbgZKXU+rfp0XEexA0c1gg==,type:str]

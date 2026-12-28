@@ -2,7 +2,7 @@ apiVersion: seaweed.seaweedfs.com/v1
 kind: Bucket
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   seaweedRef:
     name: default
@@ -12,7 +12,7 @@ apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Policy
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   seaweedRef:
     name: default
@@ -28,7 +28,7 @@ apiVersion: seaweed.seaweedfs.com/v1
 kind: S3PolicyBinding
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   seaweedRef:
     name: default
@@ -43,7 +43,7 @@ apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Identity
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   seaweedRef:
     name: default
@@ -53,7 +53,7 @@ apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Credentials
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   seaweedRef:
     name: default
@@ -67,7 +67,7 @@ apiVersion: config.terraform.padok.cloud/v1alpha1
 kind: TerraformRepository
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   repository:
     url: https://github.com/ssouthcity/unifi
@@ -78,14 +78,14 @@ apiVersion: config.terraform.padok.cloud/v1alpha1
 kind: TerraformLayer
 metadata:
   name: unifi
-  namespace: burrito
+  namespace: burrito-system
 spec:
   branch: main
   remediationStrategy:
     autoApply: false
   repository:
     name: unifi
-    namespace: burrito
+    namespace: burrito-system
   overrideRunnerSpec:
     envFrom:
       - secretRef:
