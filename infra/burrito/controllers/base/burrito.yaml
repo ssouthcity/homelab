@@ -48,7 +48,7 @@ spec:
       deployment:
         envFrom:
           - secretRef:
-            name: burrito-s3-credentials
+              name: burrito-s3-credentials
           - configMapRef:
               name: burrito-s3-endpoint
     server:
