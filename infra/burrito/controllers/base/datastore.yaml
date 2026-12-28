@@ -1,0 +1,81 @@
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+  name: burrito
+  namespace: burrito
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  adoptExisting: true
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+  name: burrito
+  namespace: burrito
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+  name: burrito
+  namespace: burrito
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  identityRef:
+    name: burrito
+  secretRef:
+    name: burrito-s3-credentials
+    namespace: burrito
+    accessKeyField: AWS_ACCESS_KEY_ID
+    secretKeyField: AWS_SECRET_ACCESS_KEY
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: burrito-s3-endpoint
+  namespace: burrito
+data:
+  AWS_REGION: eu-central-1
+  AWS_ENDPOINT_URL_S3: http://default-s3.seaweedfs.svc:8333
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+  name: burrito-rw
+  namespace: burrito
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  statements:
+    - effect: Allow
+      actions:
+        - s3:ListBucket
+        - s3:GetObject
+        - s3:PutObject
+        - s3:DeleteObject
+      resources:
+        - burrito
+        - burrito/*
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+  name: burrito-rw
+  namespace: burrito
+spec:
+  seaweedRef:
+    name: default
+    namespace: seaweedfs
+  policyRef:
+    name: burrito-rw
+  subjects:
+    - kind: S3Identity
+      name: burrito

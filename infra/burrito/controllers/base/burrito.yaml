@@ -44,11 +44,13 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
-    config:
-      burrito:
-        datastore:
-          storage:
-            mock: true
+    datastore:
+      deployment:
+        envFrom:
+          - secretRef:
+            name: burrito-s3-credentials
+          - configMapRef:
+              name: burrito-s3-endpoint
     server:
       httproute:
         enabled: true
