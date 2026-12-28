@@ -7,19 +7,19 @@ spec:
   from:
     - group: seaweed.seaweedfs.com
       kind: Bucket
-      namespace: terrakube
+      namespace: burrito
     - group: seaweed.seaweedfs.com
       kind: S3Policy
-      namespace: terrakube
+      namespace: burrito
     - group: seaweed.seaweedfs.com
       kind: S3PolicyBinding
-      namespace: terrakube
+      namespace: burrito
     - group: seaweed.seaweedfs.com
       kind: S3Identity
-      namespace: terrakube
+      namespace: burrito
     - group: seaweed.seaweedfs.com
       kind: S3Credentials
-      namespace: terrakube
+      namespace: burrito
   to:
     - group: seaweed.seaweedfs.com
       kind: Seaweed
