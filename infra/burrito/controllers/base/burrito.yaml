@@ -1,0 +1,35 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: burrito
+  namespace: burrito
+spec:
+  interval: 1h
+  serviceAccountName: flux
+  url: oci://ghcr.io/padok-team/charts/burrito
+  ref:
+    tag: 0.16.0
+    digest: sha256:49c354b56885d8a4235bd06b67ee09aa13b35317f1f231a706d1fed6b3a73c03
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: extract
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github.com/padok-team/burrito/.github/workflows/.*$
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: burrito
+  namespace: burrito
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: burrito
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
