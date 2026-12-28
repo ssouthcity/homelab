@@ -19,7 +19,7 @@ spec:
       namespace: csi-driver-nfs
       podSecurity: privileged
     - component: burrito
-      namespace: burrito-system-system
+      namespace: burrito-system
       podSecurity: restricted
     - component: external-dns
       namespace: external-dns
