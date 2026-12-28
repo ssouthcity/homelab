@@ -44,6 +44,14 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
+    config:
+      burrito:
+        datastore:
+          storage:
+            mock: false
+            s3:
+              bucket: burrito
+              usePathStyle: true
     datastore:
       deployment:
         envFrom:
