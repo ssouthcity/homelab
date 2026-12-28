@@ -78,6 +78,4 @@ spec:
     tenants:
       - namespace:
           create: false
-          name: burrito
-        serviceAccounts:
-          - name: burrito-runner
+          name: burrito-system
