@@ -44,3 +44,24 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
+    config:
+      burrito:
+        datastore:
+          storage:
+            mock: true
+    server:
+      httproute:
+        enabled: true
+        hostnames:
+          - burrito.example.com
+        metadata:
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: Burrito
+            gethomepage.dev/description: Terraform Automation Platform
+            gethomepage.dev/group: Infrastructure
+            gethomepage.dev/icon: terraform.png
+            gethomepage.dev/pod-selector: ""
+        parentRefs:
+          - name: internal
+            namespace: kgateway

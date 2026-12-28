@@ -2,3 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../base
+patches:
+  - target:
+      kind: HelmRelease
+      name: burrito
+    patch: |-
+      - op: replace
+        path: /spec/values/server/httproute/hostnames/0
+        value: burrito.southcity.dev
