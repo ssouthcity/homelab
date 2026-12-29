@@ -62,6 +62,7 @@ spec:
           - configMapRef:
               name: burrito-s3-endpoint
     hermitcrab:
+      enabled: true
       tls:
         certManager:
           certificate:
