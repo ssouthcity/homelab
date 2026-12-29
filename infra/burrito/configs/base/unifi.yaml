@@ -90,3 +90,5 @@ spec:
     envFrom:
       - secretRef:
           name: unifi-tfvars
+      - secretRef:
+          name: tenv
