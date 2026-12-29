@@ -63,6 +63,8 @@ spec:
     name: unifi
   secretRef:
     name: unifi-s3-creds
+    accessKeyField: AWS_ACCESS_KEY_ID
+    secretKeyField: AWS_SECRET_ACCESS_KEY
 ---
 apiVersion: config.terraform.padok.cloud/v1alpha1
 kind: TerraformRepository
@@ -93,3 +95,5 @@ spec:
           name: unifi-tfvars
       - secretRef:
           name: tenv
+      - secretRef:
+          name: unifi-s3-creds
