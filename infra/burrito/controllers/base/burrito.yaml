@@ -52,6 +52,8 @@ spec:
             s3:
               bucket: burrito
               usePathStyle: true
+        hermitcrab:
+          enabled: true
     datastore:
       deployment:
         envFrom:
@@ -59,6 +61,14 @@ spec:
               name: burrito-s3-credentials
           - configMapRef:
               name: burrito-s3-endpoint
+    hermitcrab:
+      tls:
+        certManager:
+          certificate:
+            spec:
+              issuerRef:
+                name: internal-ca
+                kind: ClusterIssuer
     server:
       httproute:
         enabled: true
