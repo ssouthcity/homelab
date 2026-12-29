@@ -63,6 +63,17 @@ spec:
               name: burrito-s3-endpoint
     hermitcrab:
       enabled: true
+      deployment:
+        podSecurityContext:
+          runAsNonRoot: true
+          runAsUser: 65532
+          runAsGroup: 65532
+          fsGroup: 65532
+          seccompProfile:
+            type: RuntimeDefault
+          sysctls:
+            - name: net.ipv4.ip_unprivileged_port_start
+              value: "0"
       tls:
         certManager:
           certificate:
