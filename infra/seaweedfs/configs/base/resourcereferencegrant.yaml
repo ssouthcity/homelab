@@ -20,6 +20,21 @@ spec:
     - group: seaweed.seaweedfs.com
       kind: S3Credentials
       namespace: burrito-system
+    - group: seaweed.seaweedfs.com
+      kind: Bucket
+      namespace: burrito
+    - group: seaweed.seaweedfs.com
+      kind: S3Policy
+      namespace: burrito
+    - group: seaweed.seaweedfs.com
+      kind: S3PolicyBinding
+      namespace: burrito
+    - group: seaweed.seaweedfs.com
+      kind: S3Identity
+      namespace: burrito
+    - group: seaweed.seaweedfs.com
+      kind: S3Credentials
+      namespace: burrito
   to:
     - group: seaweed.seaweedfs.com
       kind: Seaweed
