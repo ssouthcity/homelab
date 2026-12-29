@@ -46,6 +46,9 @@ spec:
             drop: ["ALL"]
     config:
       burrito:
+        controller:
+          timers:
+            repositorySync: "1m"
         datastore:
           storage:
             mock: false
