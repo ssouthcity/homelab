@@ -82,7 +82,7 @@ metadata:
 spec:
   branch: main
   remediationStrategy:
-    autoApply: false
+    autoApply: true
   repository:
     name: unifi
     namespace: burrito
