@@ -1,0 +1,10 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: blocky
+  namespace: blocky
+spec:
+  values:
+    service:
+      annotations:
+        lbipam.cilium.io/ips: 10.0.30.226

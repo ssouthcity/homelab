@@ -3,11 +3,4 @@ kind: Kustomization
 resources:
   - ../base
 patches:
-  - target:
-      kind: HelmRelease
-      name: blocky
-    patch: |
-      - op: add
-        path: /spec/values/service/annotations
-        value:
-          lbipam.cilium.io/ips: 10.0.30.226
+  - patch: ./blocky-patch.yaml
