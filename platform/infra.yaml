@@ -35,7 +35,7 @@ spec:
       podSecurity: restricted
     - component: monitoring
       namespace: monitoring
-      podSecurity: restricted
+      podSecurity: privileged
     - component: openbao
       namespace: openbao
       podSecurity: baseline
