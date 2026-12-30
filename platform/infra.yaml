@@ -18,6 +18,9 @@ spec:
     - component: cilium
       namespace: cilium
       podSecurity: privileged
+    - component: cloudnative-pg
+      namespace: cloudnative-pg
+      podSecurity: restricted
     - component: csi-driver-nfs
       namespace: csi-driver-nfs
       podSecurity: privileged
