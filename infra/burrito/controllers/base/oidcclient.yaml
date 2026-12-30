@@ -4,6 +4,10 @@ metadata:
   name: burrito
   namespace: burrito-system
 spec:
+  name: Burrito
+  logo:
+    nameOverride: opentofu
+  launchUrl: "https://burrito.example.com"
   callbackUrls:
     - "https://burrito.example.com/auth/callback"
   secret:

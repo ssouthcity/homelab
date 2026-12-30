@@ -18,5 +18,8 @@ patches:
       name: burrito
     patch: |
       - op: replace
+        path: /spec/launchUrl
+        value: https://burrito.southcity.dev
+      - op: replace
         path: /spec/callbackUrls/0
         value: https://burrito.southcity.dev/auth/callback
