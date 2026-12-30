@@ -1,0 +1,10 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sonarr-anime
+  namespace: media
+spec:
+  values:
+    httpRoute:
+      hostnames:
+        - sonarr-anime.southcity.dev

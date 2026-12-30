@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+  - ./qbittorrent-auth.sops.yaml
+  - ./sonarr-anime-auth.sops.yaml
+  - ./sonarr-tv-auth.sops.yaml
+patches:
+  - path: ./jellyfin-patch.yaml
+  - path: ./prowlarr-patch.yaml
+  - path: ./qbittorrent-patch.yaml
+  - path: ./seer-patch.yaml
+  - path: ./sonarr-anime-patch.yaml
+  - path: ./sonarr-tv-patch.yaml

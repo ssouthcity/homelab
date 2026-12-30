@@ -1,0 +1,48 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: jellyfin
+  namespace: media
+spec:
+  interval: 1h
+  serviceAccountName: flux
+  url: oci://ghcr.io/ssouthcity/mirror/charts/jellyfin
+  ref:
+    semver: ~3
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: extract
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: jellyfin
+  namespace: media
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: jellyfin
+  values:
+    httpRoute:
+      enabled: true
+      annotations:
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: Jellyfin
+        gethomepage.dev/description: Media Server
+        gethomepage.dev/group: Media
+        gethomepage.dev/icon: jellyfin.png
+        gethomepage.dev/pod-selector: "app.kubernetes.io/instance=jellyfin"
+      parentRefs:
+        - name: internal
+          namespace: kgateway
+    volumes:
+      - name: library
+        persistentVolumeClaim:
+          claimName: media
+          readOnly: true
+    volumeMounts:
+      - name: library
+        mountPath: /library
+        subPath: media
+        readOnly: true
