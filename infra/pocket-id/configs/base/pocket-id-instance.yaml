@@ -12,6 +12,13 @@ spec:
   appUrl: "https://pocket-id.example.com"
   route:
     enabled: true
+    annotations:
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: PocketID
+      gethomepage.dev/description: Identity Provider
+      gethomepage.dev/group: Identity
+      gethomepage.dev/icon: pocket-id.png
+      gethomepage.dev/pod-selector: ""
     parentRefs:
       - group: gateway.networking.k8s.io
         kind: Gateway

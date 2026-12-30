@@ -53,6 +53,7 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
+    config:
       burrito:
         server:
           oidc:
