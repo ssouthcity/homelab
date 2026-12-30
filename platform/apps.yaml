@@ -9,6 +9,9 @@ spec:
   serviceAccountName: flux-operator
   wait: true
   inputs:
+    - component: blocky
+      namespace: blocky
+      podSecurity: restricted
     - component: homepage
       namespace: homepage
       podSecurity: restricted
