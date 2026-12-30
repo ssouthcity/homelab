@@ -10,3 +10,13 @@ patches:
       - op: replace
         path: /spec/values/server/httproute/hostnames/0
         value: burrito.southcity.dev
+      - op: replace
+        path: /spec/values/config/burrito/server/oidc/redirectUrl
+        value: https://burrito.southcity.dev/auth/callback
+  - target:
+      kind: PocketIDOIDCClient
+      name: burrito
+    patch: |
+      - op: replace
+        path: /spec/callbackUrls/0
+        value: https://burrito.southcity.dev/auth/callback

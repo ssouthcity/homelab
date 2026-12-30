@@ -33,6 +33,15 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
+  valuesFrom:
+    - kind: Secret
+      name: burrito-oidc-credentials
+      valuesKey: issuer_url
+      targetPath: config.burrito.server.oidc.issuerUrl
+    - kind: Secret
+      name: burrito-oidc-credentials
+      valuesKey: client_id
+      targetPath: config.burrito.server.oidc.clientId
   values:
     global:
       deployment:
@@ -44,8 +53,15 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
-    config:
       burrito:
+        server:
+          oidc:
+            enabled: true
+            redirectUrl: "https://burrito.example.com/auth/callback"
+            scopes:
+              - "openid"
+              - "profile"
+              - "email"
         controller:
           timers:
             repositorySync: "1m"
@@ -100,6 +116,13 @@ spec:
         parentRefs:
           - name: internal
             namespace: kgateway
+      deployment:
+        env:
+          - name: BURRITO_SERVER_OIDC_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: burrito-oidc-credentials
+                key: client_secret
     tenants:
       - namespace:
           create: true

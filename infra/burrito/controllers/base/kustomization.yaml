@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - ./burrito.yaml
   - ./datastore.yaml
+  - ./oidcclient.yaml

@@ -1,0 +1,11 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: burrito
+  namespace: burrito-system
+spec:
+  callbackUrls:
+    - "https://burrito.example.com/auth/callback"
+  secret:
+    additionalLabels:
+      reconcile.fluxcd.io/watch: Enabled
