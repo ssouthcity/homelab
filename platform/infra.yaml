@@ -30,6 +30,9 @@ spec:
     - component: kgateway
       namespace: kgateway
       podSecurity: restricted
+    - component: monitoring
+      namespace: monitoring
+      podSecurity: restricted
     - component: openbao
       namespace: openbao
       podSecurity: baseline
