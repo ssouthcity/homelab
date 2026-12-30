@@ -33,6 +33,9 @@ spec:
     - component: openbao
       namespace: openbao
       podSecurity: baseline
+    - component: pocket-id
+      namespace: pocket-id
+      podSecurity: restricted
     - component: seaweedfs
       namespace: seaweedfs
       podSecurity: restricted

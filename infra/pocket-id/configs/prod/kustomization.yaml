@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base
+  - ./pocket-id-encryption.sops.yaml
+patches:
+  - target:
+      group: pocketid.internal
+      version: v1alpha1
+      kind: PocketIDInstance
+      name: pocket-id
+    patch: |
+      - op: replace
+        path: /spec/appUrl
+        value: "https://pocket-id.southcity.dev"
