@@ -30,6 +30,9 @@ spec:
     - component: kgateway
       namespace: kgateway
       podSecurity: restricted
+    - component: kubelet-csr-approver
+      namespace: kubelet-csr-approver
+      podSecurity: restricted
     - component: monitoring
       namespace: monitoring
       podSecurity: restricted
