@@ -42,8 +42,6 @@ spec:
           name: sonarr-anime
       - secretRef:
           name: sonarr-anime-auth
-    cnpg:
-      enabled: true
     httpRoute:
       enabled: true
       annotations:

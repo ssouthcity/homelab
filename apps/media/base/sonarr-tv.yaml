@@ -42,8 +42,6 @@ spec:
           name: sonarr-tv
       - secretRef:
           name: sonarr-tv-auth
-    cnpg:
-      enabled: true
     httpRoute:
       enabled: true
       annotations:
