@@ -2,6 +2,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: metrics-server
+  namespace: monitoring
 spec:
   interval: 1h
   url: oci://ghcr.io/controlplaneio-fluxcd/charts/metrics-server
@@ -16,6 +17,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: metrics-server
+  namespace: monitoring
 spec:
   serviceAccountName: flux
   interval: 1h

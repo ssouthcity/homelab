@@ -6,6 +6,7 @@ resources:
   - ./servicemonitor.yaml
 configMapGenerator:
   - name: flux-grafana-dashboards
+    namespace: monitoring
     files:
       - dashboards/control-plane.json
       - dashboards/cluster.json
