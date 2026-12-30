@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - ../base
 patches:
-  - patch: ./blocky-patch.yaml
+  - path: ./blocky-patch.yaml
