@@ -9,6 +9,9 @@ spec:
   serviceAccountName: flux-operator
   wait: true
   inputs:
+    - component: burrito
+      namespace: burrito-system
+      podSecurity: restricted
     - component: cert-manager
       namespace: cert-manager
       podSecurity: restricted
@@ -18,8 +21,8 @@ spec:
     - component: csi-driver-nfs
       namespace: csi-driver-nfs
       podSecurity: privileged
-    - component: burrito
-      namespace: burrito-system
+    - component: descheduler
+      namespace: descheduler
       podSecurity: restricted
     - component: external-dns
       namespace: external-dns
