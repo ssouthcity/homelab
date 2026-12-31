@@ -83,13 +83,6 @@ spec:
 
             indexers:
               data:
-                - name: 1337x
-                  definition: 1337x
-                  enable: true
-                  sync_profile: Standard
-                  priority: 25
-                  tags:
-                    - tv
                 - name: Nyaa.si
                   definition: Nyaa.si
                   enable: true
