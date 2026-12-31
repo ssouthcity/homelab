@@ -17,7 +17,7 @@ spec:
       podSecurity: restricted
     - component: media
       namespace: media
-      podSecurity: restricted
+      podSecurity: baseline
   resourcesTemplate: |
     apiVersion: v1
     kind: Namespace
