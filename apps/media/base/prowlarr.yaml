@@ -40,6 +40,8 @@ spec:
     envFrom:
       - configMapRef:
           name: prowlarr
+      - secretRef:
+          name: prowlarr-auth
     httpRoute:
       enabled: true
       annotations:

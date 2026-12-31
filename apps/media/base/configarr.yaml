@@ -30,6 +30,11 @@ spec:
     name: configarr
   values:
     env:
+      - name: PROWLARR_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: prowlarr-auth
+            key: PROWLARR__AUTH__APIKEY
       - name: SONARR_ANIME_API_KEY
         valueFrom:
           secretKeyRef:
@@ -54,6 +59,70 @@ spec:
       config.yml: |
         trashGuideUrl: https://github.com/TRaSH-Guides/Guides
         recyclarrConfigUrl: https://github.com/recyclarr/config-templates
+
+        prowlarr:
+          prowlarr:
+            base_url: http://prowlarr:9696
+            api_key: !secret PROWLARR_API_KEY
+
+            tags:
+              - anime
+              - tv
+            delete_unmanaged_tags:
+              enabled: true
+
+            sync_profiles:
+              data:
+                - name: Standard
+                  enable_rss: true
+                  enable_automatic_search: true
+                  enable_interactive_search: true
+                  minimum_seeders: 1
+              delete_unmanaged:
+                enabled: true
+
+            indexers:
+              data:
+                - name: 1337x
+                  definition: 1337x
+                  enable: true
+                  sync_profile: Standard
+                  priority: 25
+                  tags:
+                    - tv
+                - name: Nyaa.si
+                  definition: Nyaa.si
+                  enable: true
+                  sync_profile: Standard
+                  priority: 25
+                  tags:
+                    - anime
+              delete_unmanaged:
+                enabled: true
+
+            applications:
+              data:
+                - name: Sonarr Anime
+                  type: Sonarr
+                  sync_level: fullSync
+                  fields:
+                    prowlarrUrl: http://prowlarr:9696
+                    baseUrl: http://sonarr-anime:8989
+                    apiKey: !secret SONARR_ANIME_API_KEY
+                  tags:
+                    - anime
+                - name: Sonarr TV
+                  type: Sonarr
+                  sync_level: fullSync
+                  fields:
+                    prowlarrUrl: http://prowlarr:9696
+                    baseUrl: http://sonarr-tv:8989
+                    apiKey: !secret SONARR_TV_API_KEY
+                  tags:
+                    - tv
+              delete_unmanaged:
+                enabled: true
+              sync_indexers: true
 
         sonarr:
           sonarr-anime:
