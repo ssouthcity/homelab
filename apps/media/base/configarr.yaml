@@ -63,7 +63,7 @@ spec:
         prowlarr:
           prowlarr:
             base_url: http://prowlarr:9696
-            api_key: !secret PROWLARR_API_KEY
+            api_key: !env PROWLARR_API_KEY
 
             tags:
               - anime
@@ -108,7 +108,7 @@ spec:
                   fields:
                     prowlarrUrl: http://prowlarr:9696
                     baseUrl: http://sonarr-anime:8989
-                    apiKey: !secret SONARR_ANIME_API_KEY
+                    apiKey: !env SONARR_ANIME_API_KEY
                   tags:
                     - anime
                 - name: Sonarr TV
@@ -117,7 +117,7 @@ spec:
                   fields:
                     prowlarrUrl: http://prowlarr:9696
                     baseUrl: http://sonarr-tv:8989
-                    apiKey: !secret SONARR_TV_API_KEY
+                    apiKey: !env SONARR_TV_API_KEY
                   tags:
                     - tv
               delete_unmanaged:
