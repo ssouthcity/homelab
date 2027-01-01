@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "minimumReleaseAge": "14 days",
+  "flux": {
+    "managerFilePatterns": [
+      "/(^|/)(clusters|infra|apps)/.+\\.ya?ml$/"
+    ]
+  }
+}

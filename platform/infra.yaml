@@ -48,6 +48,9 @@ spec:
     - component: pocket-id
       namespace: pocket-id
       podSecurity: restricted
+    - component: renovate
+      namespace: renovate
+      podSecurity: restricted
     - component: seaweedfs
       namespace: seaweedfs
       podSecurity: restricted
