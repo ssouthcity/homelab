@@ -9,4 +9,3 @@ configMapGenerator:
   - name: renovate-config
     files:
       - configs/renovate.json
-    behavior: replace
