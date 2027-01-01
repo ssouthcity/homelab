@@ -76,6 +76,40 @@ spec:
             provider: duckduckgo
             target: _blank
       bookmarks.yaml: |
+        - Proton:
+          - Mail:
+              - icon: proton-mail.png
+                href: https://mail.proton.me
+          - Calendar:
+              - icon: proton-calendar.png
+                href: https://calendar.proton.me
+          - Pass:
+              - icon: proton-pass.png
+                href: https://pass.proton.me
+          - VPN:
+              - icon: proton-vpn.png
+                href: https://vpn.proton.me
+          - Lumo:
+              - icon: proton-lumo.png
+                href: https://lumo.proton.me
+          - Translate:
+              - icon: proton-translate.png
+                href: https://translate.proton.me
+          - Drive:
+              - icon: proton-drive.png
+                href: https://drive.proton.me
+          - Docs:
+              - icon: proton-docs.png
+                href: https://docs.proton.me
+          - Sheets:
+              - icon: proton-sheets.png
+                href: https://sheets.proton.me
+          - Meet:
+              - icon: proton-meet.png
+                href: https://meet.proton.me
+          - Wallet:
+              - icon: proton-wallet.png
+                href: https://wallet.proton.me
         - Developer:
             - Github:
                 - abbr: GH
