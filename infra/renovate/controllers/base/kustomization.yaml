@@ -7,5 +7,6 @@ generatorOptions:
   disableNameSuffixHash: true
 configMapGenerator:
   - name: renovate-config
+    namespace: renovate
     files:
       - configs/renovate.json
