@@ -112,5 +112,21 @@ spec:
                 href: https://wallet.proton.me
         - Developer:
             - Github:
-                - abbr: GH
-                  href: https://github.com/
+                - icon: github.png
+                  href: https://github.com
+            - Cloudflare:
+                - icon: cloudflare.png
+                  href: https://dash.cloudflare.com
+            - Unifi:
+                - icon: unifi.png
+                  href: https://unifi.ui.com
+        - Personal:
+            - YouTube:
+                - icon: youtube.png
+                  href: https://youtube.com
+            - Reddit:
+                - icon: reddit.png
+                  href: https://reddit.com
+            - Bluesky:
+                - icon: bluesky.png
+                  href: https://bsky.app/
