@@ -8,8 +8,8 @@ spec:
   serviceAccountName: flux
   url: oci://ghcr.io/seaweedfs/charts/seaweedfs-operator
   ref:
-    tag: 0.2.4
-    digest: sha256:a2aa1f40a8c2e79bd321395a3853abf7447b5f4cba10ac6ea71672e4346d82d4
+    tag: 0.2.5
+    digest: sha256:8fe1f6a9ac764f700af763851fa2d5c95868ff7cbe2daa85ab1039e8d42e96d6
   layerSelector:
     mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
     operation: extract
