@@ -1,0 +1,32 @@
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: GithubAccessToken
+metadata:
+  name: github-app
+  namespace: renovate
+spec:
+  appID: "0"
+  installID: "0"
+  auth:
+    privateKey:
+      secretRef:
+        name: github-app-key
+        key: privateKey
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: renovate-token
+  namespace: renovate
+spec:
+  refreshInterval: 5m
+  target:
+    name: renovate-token
+    template:
+      data:
+        RENOVATE_TOKEN: "{{ .token }}"
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: GithubAccessToken
+          name: github-app

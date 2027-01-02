@@ -1,0 +1,8 @@
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: GithubAccessToken
+metadata:
+  name: github-app
+  namespace: renovate
+spec:
+  appID: "6502970"
+  installID: "200391531"
