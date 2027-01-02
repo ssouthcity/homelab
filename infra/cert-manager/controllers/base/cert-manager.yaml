@@ -8,8 +8,8 @@ spec:
   serviceAccountName: flux
   url: oci://quay.io/jetstack/charts/cert-manager
   ref:
-    tag: 1.20.3
-    digest: sha256:ef5cf71fc9494e8b06b2f7450e9e31fcb6b78bca1af415f6e2149e744e98faa2
+    tag: v1.22.0
+    digest: sha256:dbc23aaa355e78f3c7e0d4d0fdeb677935bcd5d999b02675d05ee57a7c134016
   layerSelector:
     mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
     operation: extract
