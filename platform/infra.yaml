@@ -30,6 +30,9 @@ spec:
     - component: external-dns
       namespace: external-dns
       podSecurity: restricted
+    - component: external-secrets
+      namespace: external-secrets
+      podSecurity: restricted
     - component: gateway-api
       namespace: gateway-api
       podSecurity: baseline
