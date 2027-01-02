@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Flux CLI
-        uses: controlplaneio-fluxcd/distribution/actions/setup@d055f6e0af475f179ab084bca4ab1896b47f18b6 # v2.8.8
+        uses: controlplaneio-fluxcd/distribution/actions/setup@aa5cc5ee5b5ef98bf16636b8d01183da7a6f9c8a # v2.10.2
 
       - name: Setup Cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -31,7 +31,7 @@ jobs:
           password: ${{ github.token }}
 
       - name: Push artifact
-        uses: controlplaneio-fluxcd/distribution/actions/push@d055f6e0af475f179ab084bca4ab1896b47f18b6 # v2.8.8
+        uses: controlplaneio-fluxcd/distribution/actions/push@aa5cc5ee5b5ef98bf16636b8d01183da7a6f9c8a # v2.10.2
         id: push
         with:
           repository: ghcr.io/${{ github.repository }}
