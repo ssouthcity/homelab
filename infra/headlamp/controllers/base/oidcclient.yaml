@@ -12,6 +12,6 @@ spec:
     additionalLabels:
       reconcile.fluxcd.io/watch: Enabled
     keys:
-      OIDC_CLIENT_ID: client_id
-      OIDC_CLIENT_SECRET: client_secret
-      OIDC_ISSUER_URL: issuer_url
+      clientID: OIDC_CLIENT_ID
+      clientSecret: OIDC_CLIENT_SECRET
+      issuerUrl: OIDC_ISSUER_URL
