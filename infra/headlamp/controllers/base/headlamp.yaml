@@ -1,0 +1,61 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: headlamp
+  namespace: headlamp
+spec:
+  interval: 1h
+  url: https://kubernetes-sigs.github.io/headlamp/
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: headlamp
+  namespace: headlamp
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: headlamp
+      version: "0.47.0"
+      sourceRef:
+        kind: HelmRepository
+        name: headlamp
+  driftDetection:
+    mode: enabled
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  values:
+    config:
+      oidc:
+        secret:
+          create: false
+        externalSecret:
+          enabled: true
+          name: headlamp-oidc-credentials
+
+    httpRoute:
+      enabled: true
+      annotations:
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: Headlamp
+        gethomepage.dev/description: Kubernetes Web UI
+        gethomepage.dev/group: Observability
+        gethomepage.dev/icon: headlamp.png
+        gethomepage.dev/pod-selector: ""
+      parentRefs:
+        - name: internal
+          namespace: kgateway
+      hostnames:
+        - headlamp.example.com
+
+    pluginsManager:
+      enabled: true
+      configContent: |
+        plugins:
+          - name: flux
+            source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
+        installOptions:
+          parallel: false

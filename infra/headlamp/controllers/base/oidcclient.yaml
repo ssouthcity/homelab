@@ -1,0 +1,17 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: headlamp
+  namespace: headlamp
+spec:
+  name: Headlamp
+  launchUrl: "https://headlamp.example.com"
+  callbackUrls:
+    - "https://headlamp.example.com/oidc-callback"
+  secret:
+    additionalLabels:
+      reconcile.fluxcd.io/watch: Enabled
+    keys:
+      OIDC_CLIENT_ID: client_id
+      OIDC_CLIENT_SECRET: client_secret
+      OIDC_ISSUER_URL: issuer_url
